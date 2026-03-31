@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>goal-driven-design-review</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+      }
+
+      body {
+        margin: 0;
+        padding: 12px;
+        background: var(--figma-color-bg, #fff);
+        color: var(--figma-color-text, #222);
+      }
+
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      button {
+        border: none;
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+        background: var(--figma-color-bg-brand, #18a0fb);
+        color: var(--figma-color-text-onbrand, #fff);
+      }
+
+      button.secondary {
+        background: var(--figma-color-bg-secondary, #e5e5e5);
+        color: var(--figma-color-text, #222);
+      }
+
+      .section {
+        border: 1px solid var(--figma-color-border, #d9d9d9);
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      .line {
+        margin: 4px 0;
+        word-break: break-all;
+      }
+
+      .label {
+        font-weight: 600;
+      }
+
+      .meta {
+        opacity: 0.7;
+      }
+
+      .empty {
+        opacity: 0.6;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .status {
+        border-radius: 6px;
+        padding: 8px;
+        margin: 8px 0;
+        display: none;
+      }
+
+      .message {
+        background: rgba(24, 160, 251, 0.15);
+      }
+
+      .error {
+        background: rgba(255, 77, 79, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>目标驱动设计评审（V1 骨架）</h1>
+
+    <div class="toolbar">
+      <button id="refresh">刷新识别</button>
+      <button class="secondary" id="close">关闭</button>
+    </div>
+
+    <div id="selected-node" class="line"><span class="empty">当前没有选中节点</span></div>
+
+    <div id="message" class="status message"></div>
+    <div id="error" class="status error"></div>
+
+    <div class="section">
+      <div class="label">[REQ] 需求区</div>
+      <div class="line">自动识别：<span id="auto-REQ" class="empty">未识别</span></div>
+      <div class="line">当前绑定：<span id="bound-REQ" class="empty">未识别</span></div>
+      <div class="actions">
+        <button id="bind-REQ">设为需求区</button>
+        <button class="secondary" id="clear-REQ">清空绑定</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">[OLD] 旧版区（可选）</div>
+      <div class="line">自动识别：<span id="auto-OLD" class="empty">未识别</span></div>
+      <div class="line">当前绑定：<span id="bound-OLD" class="empty">未识别</span></div>
+      <div class="actions">
+        <button id="bind-OLD">设为旧版区</button>
+        <button class="secondary" id="clear-OLD">清空绑定</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">[NEW] 新版区</div>
+      <div class="line">自动识别：<span id="auto-NEW" class="empty">未识别</span></div>
+      <div class="line">当前绑定：<span id="bound-NEW" class="empty">未识别</span></div>
+      <div class="actions">
+        <button id="bind-NEW">设为新版区</button>
+        <button class="secondary" id="clear-NEW">清空绑定</button>
+      </div>
+    </div>
+
+    <script src="./ui.js"></script>
+  </body>
+</html>

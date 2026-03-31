@@ -1,0 +1,13 @@
+{
+  "name": "goal-driven-design-review",
+  "id": "goal-driven-design-review",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [],
+    "reasoning": "Reserved for future AI review API calls. v1 does not call external services."
+  }
+}
